@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  ::-webkit-scrollbar{ width:0; height:0; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
+  @keyframes ring{ 0%{ transform:scale(1); opacity:.5; } 100%{ transform:scale(2.1); opacity:0; } }
+  @keyframes wv{ 0%,100%{ transform:scaleY(.28); } 50%{ transform:scaleY(1); } }
+  @keyframes gem{ 0%{ transform:rotate(45deg) scale(.6); opacity:0; } 60%{ transform:rotate(45deg) scale(1.08); } 100%{ transform:rotate(45deg) scale(1); opacity:1; } }
+</style>
+</helmet>
+
+<div style="min-height:100vh; width:100%; box-sizing:border-box; background:#E7E4DE; display:flex; flex-direction:column; align-items:center; padding:46px 24px 72px; font-family:'Schibsted Grotesk',system-ui,sans-serif;">
+
+  <div style="display:flex; flex-direction:column; align-items:center; gap:9px; margin-bottom:32px;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:9px; height:9px; background:#3A352D; transform:rotate(45deg);"></div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.34em; color:#7C766B; text-transform:uppercase;">The Irreplaceable Asset</div>
+    </div>
+    <div style="font-size:13.5px; color:#A39D92; letter-spacing:0.01em;">A daily read on the state of your mind — treat it as the asset it is.</div>
+  </div>
+
+  <!-- ───────────────── PHONE ───────────────── -->
+  <div ref="{{ rootRef }}" style="width:402px; height:858px; border-radius:56px; background:#0c0c0d; padding:11px; box-sizing:border-box; box-shadow:0 50px 90px -22px rgba(40,34,26,0.45), 0 0 0 1px rgba(0,0,0,0.22); position:relative; font-family:var(--font-main); --bg:#F4EFE8; --surface:#FBF8F3; --ink:#211C16; --ink2:#6B6258; --line:rgba(33,28,22,0.10); --accent:oklch(0.56 0.06 45); --font-main:'Newsreader',Georgia,serif; --font-mono:'IBM Plex Mono',monospace;">
+
+    <div style="position:absolute; inset:11px; border-radius:45px; overflow:hidden; background:var(--bg);">
+
+      <!-- dynamic island -->
+      <div style="position:absolute; top:11px; left:50%; transform:translateX(-50%); width:122px; height:35px; border-radius:22px; background:#000; z-index:60;"></div>
+
+      <!-- status bar -->
+      <div style="position:absolute; top:0; left:0; right:0; height:54px; z-index:55; display:flex; align-items:center; justify-content:space-between; padding:0 30px; box-sizing:border-box; color:{{ statusColor }};">
+        <span style="font-size:15px; font-weight:600; letter-spacing:0.02em; margin-top:6px;">9:41</span>
+        <div style="display:flex; align-items:center; gap:7px; margin-top:6px;">
+          <svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="0.6" fill="currentColor"/><rect x="4.5" y="4.6" width="3" height="6.4" rx="0.6" fill="currentColor"/><rect x="9" y="2.3" width="3" height="8.7" rx="0.6" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="0.6" fill="currentColor"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="currentColor" stroke-opacity="0.4" fill="none"/><rect x="2" y="2" width="16" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.6" width="1.6" height="3.8" rx="0.8" fill="currentColor" opacity="0.5"/></svg>
+        </div>
+      </div>
+
+      <!-- ════════════ TODAY ════════════ -->
+      <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; inset:0; overflow-y:auto; background:var(--bg); animation:fadeUp .45s ease;">
+        <div style="position:relative; height:478px;">
+          <div style="position:absolute; inset:0; background-image:var(--hero); background-size:cover; background-position:center;"></div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(8,6,4,0.34) 0%, rgba(8,6,4,0.05) 32%, rgba(8,6,4,0.18) 64%, var(--bg) 100%);"></div>
+          <div style="position:absolute; left:26px; right:26px; bottom:34px; color:#fff;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.26em; opacity:0.82; text-transform:uppercase; margin-bottom:14px;">Friday — June 20</div>
+            <div style="font-size:34px; font-weight:600; letter-spacing:-0.02em; line-height:1.04;">Good morning,<br/>Alex.</div>
+            <div style="font-size:15.5px; line-height:1.5; opacity:0.9; margin-top:14px; max-width:300px; text-wrap:pretty;">The mind you bring to today is the only asset that compounds. Let's take its measure.</div>
+          </div>
+        </div>
+
+        <div style="padding:6px 20px 120px;">
+          <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ begin }}" style="width:100%; text-align:left; border:none; cursor:pointer; background:var(--surface); border-radius:24px; padding:24px 24px 22px; box-shadow:0 1px 2px rgba(0,0,0,0.04), 0 18px 40px -28px rgba(0,0,0,0.3); font-family:inherit; display:block;" style-hover="transform:translateY(-2px); box-shadow:0 1px 2px rgba(0,0,0,0.04), 0 26px 48px -28px rgba(0,0,0,0.34);">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.22em; color:var(--ink2); text-transform:uppercase;">Today's session</div>
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink2);">6 questions · ~4 min</div>
+            </div>
+            <div style="font-size:23px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; margin-top:16px; line-height:1.22;">A short conversation about your energy, focus, and intent.</div>
+            <div style="margin-top:22px; display:flex; align-items:center; gap:12px;">
+              <div style="flex:1; height:50px; border-radius:14px; background:var(--ink); color:var(--bg); display:flex; align-items:center; justify-content:center; gap:9px; font-size:15px; font-weight:600;">
+                <svg width="13" height="18" viewBox="0 0 13 18" fill="none"><rect x="3.5" y="0.8" width="6" height="10" rx="3" fill="currentColor"/><path d="M1 8.5a5.5 5.5 0 0 0 11 0M6.5 14v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Begin — speak or type
+              </div>
+            </div>
+          </button>
+          </sc-if>
+
+          <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ goProfile }}" style="cursor:pointer; background:var(--surface); border-radius:24px; padding:24px; box-shadow:0 1px 2px rgba(0,0,0,0.04), 0 18px 40px -28px rgba(0,0,0,0.3);">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.22em; color:var(--accent); text-transform:uppercase;">✓ Logged · 8:14 am</div>
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink2);">View read →</div>
+            </div>
+            <div style="font-size:21px; font-weight:600; color:var(--ink); margin-top:14px; line-height:1.3; text-wrap:pretty;">Energy and agency are trending up. Your morning is your sharpest asset — protect it.</div>
+          </div>
+          </sc-if>
+
+          <div style="display:flex; gap:12px; margin-top:14px;">
+            <div style="flex:1; background:var(--surface); border-radius:20px; padding:18px 20px;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.18em; color:var(--ink2); text-transform:uppercase;">Yesterday</div>
+              <div style="display:flex; align-items:baseline; gap:8px; margin-top:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:30px; font-weight:500; color:var(--ink);">75</span><span style="font-size:13px; color:var(--accent); font-weight:600;">▲ 3</span></div>
+            </div>
+            <div style="flex:1; background:var(--surface); border-radius:20px; padding:18px 20px;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.18em; color:var(--ink2); text-transform:uppercase;">Streak</div>
+              <div style="display:flex; align-items:baseline; gap:8px; margin-top:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:30px; font-weight:500; color:var(--ink);">18</span><span style="font-size:13px; color:var(--ink2);">weeks</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ════════════ LOG ════════════ -->
+      <sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; overflow:hidden; animation:fadeUp .45s ease;">
+        <div style="position:absolute; inset:0; background-image:var(--backdrop); background-size:cover; background-position:center;"></div>
+        <div style="position:absolute; inset:0; background:var(--scrim);"></div>
+        <div style="position:absolute; inset:0; overflow-y:auto;">
+          <div style="padding:72px 24px 18px;">
+            <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.26em; color:var(--on2); text-transform:uppercase;">The Log</div>
+            <div style="font-size:38px; font-weight:600; color:var(--on); letter-spacing:-0.02em; margin-top:6px;">127 sessions</div>
+            <div style="font-size:14px; color:var(--on2); margin-top:4px;">Every read, since March. An honest record.</div>
+          </div>
+          <div style="padding:8px 20px 120px; display:flex; flex-direction:column; gap:13px;">
+            <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="5">
+              <div onClick="{{ s.open }}" style="cursor:pointer; background:var(--glass); -webkit-backdrop-filter:blur(22px) saturate(135%); backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--edge); border-radius:22px; overflow:hidden; box-shadow:0 14px 40px -16px rgba(0,0,0,0.55), inset 0 1px 0 var(--edge); display:flex; transition:transform .2s;" style-hover="transform:translateY(-2px);">
+                <div style="{{ s.thumbStyle }}"></div>
+                <div style="padding:17px 18px; flex:1; min-width:0;">
+                  <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.14em; color:var(--on2); text-transform:uppercase;">{{ s.date }}</div>
+                    <div style="display:flex; align-items:baseline; gap:5px;"><span style="font-family:var(--font-mono); font-size:18px; color:var(--on);">{{ s.idx }}</span><span style="font-size:11px; color:{{ s.dColorGlass }};">{{ s.delta }}</span></div>
+                  </div>
+                  <div style="font-size:15px; color:var(--on); line-height:1.36; margin-top:9px; font-weight:500; text-wrap:pretty;">{{ s.quote }}</div>
+                  <div style="display:flex; gap:6px; margin-top:12px;">
+                    <sc-for list="{{ s.tags }}" as="t" hint-placeholder-count="2">
+                      <span style="font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.08em; color:var(--on2); border:1px solid var(--edge); padding:3px 8px; border-radius:20px; text-transform:uppercase;">{{ t }}</span>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ════════════ PROFILE ════════════ -->
+      <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; overflow:hidden; animation:fadeUp .45s ease;">
+        <div style="position:absolute; inset:0; background-image:var(--backdrop); background-size:cover; background-position:center;"></div>
+        <div style="position:absolute; inset:0; background:var(--scrim);"></div>
+        <div style="position:absolute; inset:0; overflow-y:auto;">
+        <div style="position:relative; padding:62px 26px 22px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; color:var(--on);">
+            <div style="display:flex; align-items:center; gap:9px;"><div style="width:8px; height:8px; background:var(--on); transform:rotate(45deg);"></div><span style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.22em; color:var(--on2);">ASSET INDEX</span></div>
+            <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--on2);">Alex Mercer</span>
+          </div>
+          <div style="color:var(--on); margin-top:26px;">
+            <div style="display:flex; align-items:flex-end; gap:14px;">
+              <div style="font-family:var(--font-mono); font-size:78px; font-weight:500; line-height:0.82; letter-spacing:-0.03em;">78</div>
+              <div style="padding-bottom:10px;">
+                <div style="font-size:15px; font-weight:600; color:var(--accent-bright);">▲ 3 this week</div>
+                <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.22em; color:var(--on2); margin-top:3px;">SHARP</div>
+              </div>
+            </div>
+            <div style="font-size:14.5px; line-height:1.5; color:var(--on); opacity:0.94; margin-top:14px; max-width:310px; text-wrap:pretty;">You're operating near your peak. Creativity and agency are leading — stress is the one to watch.</div>
+          </div>
+        </div>
+
+        <div style="padding:6px 20px 120px;">
+          <!-- the five assets -->
+          <div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.22em; color:var(--on2); text-transform:uppercase; padding:14px 4px 12px;">Your five assets</div>
+          <div style="background:var(--glass); -webkit-backdrop-filter:blur(22px) saturate(135%); backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--edge); border-radius:24px; padding:6px 20px; box-shadow:0 14px 40px -16px rgba(0,0,0,0.5), inset 0 1px 0 var(--edge);">
+            <sc-for list="{{ domains }}" as="d" hint-placeholder-count="5">
+              <div style="display:flex; align-items:center; gap:16px; padding:17px 0; border-bottom:1px solid {{ d.borderGlass }};">
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; align-items:baseline; gap:9px;">
+                    <span style="font-size:16px; font-weight:600; color:var(--on);">{{ d.name }}</span>
+                    <span style="font-size:11.5px; color:{{ d.dColorGlass }};">{{ d.delta }}</span>
+                  </div>
+                  <div style="height:5px; border-radius:3px; background:var(--edge); margin-top:11px; overflow:hidden;"><div style="{{ d.barStyleGlass }}"></div></div>
+                </div>
+                <svg width="62" height="26" viewBox="0 0 62 26" preserveAspectRatio="none" style="flex:none; opacity:0.6;"><polyline points="{{ d.spark }}" fill="none" stroke="var(--on)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+                <div style="font-family:var(--font-mono); font-size:22px; font-weight:500; color:var(--on); width:34px; text-align:right;">{{ d.val }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- manage -->
+          <div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.22em; color:var(--on2); text-transform:uppercase; padding:26px 4px 12px;">Manage your energy</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ manage }}" as="m" hint-placeholder-count="2">
+              <div style="background:var(--glass); -webkit-backdrop-filter:blur(22px) saturate(135%); backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--edge); border-radius:20px; padding:20px; box-shadow:0 14px 40px -16px rgba(0,0,0,0.5), inset 0 1px 0 var(--edge);">
+                <div style="display:flex; align-items:center; gap:8px;"><div style="width:7px; height:7px; background:var(--accent-bright); transform:rotate(45deg);"></div><span style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.16em; color:var(--accent-bright); text-transform:uppercase;">{{ m.tag }}</span></div>
+                <div style="font-size:17px; font-weight:600; color:var(--on); margin-top:11px; line-height:1.28;">{{ m.title }}</div>
+                <div style="font-size:14px; color:var(--on2); margin-top:7px; line-height:1.5; text-wrap:pretty;">{{ m.body }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- trend -->
+          <div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.22em; color:var(--on2); text-transform:uppercase; padding:26px 4px 12px;">Asset index · 30 days</div>
+          <div style="background:var(--glass); -webkit-backdrop-filter:blur(22px) saturate(135%); backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--edge); border-radius:24px; padding:22px 22px 18px; box-shadow:0 14px 40px -16px rgba(0,0,0,0.5), inset 0 1px 0 var(--edge);">
+            <svg width="100%" height="92" viewBox="0 0 320 92" preserveAspectRatio="none">
+              <polyline points="{{ trendArea }}" fill="var(--accent-bright)" fill-opacity="0.14" stroke="none"/>
+              <polyline points="{{ trendLine }}" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div style="display:flex; justify-content:space-between; margin-top:10px; font-family:var(--font-mono); font-size:10px; color:var(--on2); letter-spacing:0.1em;"><span>MAY 21</span><span>RANGE 64–81</span><span>JUN 20</span></div>
+          </div>
+
+          <!-- weekly theme -->
+          <div style="position:relative; border-radius:24px; overflow:hidden; margin-top:14px; height:188px; border:1px solid var(--edge);">
+            <div style="position:absolute; inset:0; background-image:var(--hero-alt); background-size:cover; background-position:center;"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(8,6,4,0.78), rgba(8,6,4,0.12));"></div>
+            <div style="position:absolute; left:22px; right:22px; bottom:22px; color:#fff;">
+              <div style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.22em; opacity:0.85;">THIS WEEK'S THEME</div>
+              <div style="font-size:21px; font-weight:600; margin-top:9px; line-height:1.25; text-wrap:pretty;">“Attention is the rarest currency you own. Spend it on purpose.”</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ════════════ TAB BAR ════════════ -->
+      <div style="{{ tabBarStyle }}">
+        <button onClick="{{ goToday }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:inherit; flex:1; color:{{ todayColor }};">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M11 1.5v2.5M11 18v2.5M1.5 11h2.5M18 11h2.5M4.2 4.2l1.8 1.8M16 16l1.8 1.8M17.8 4.2L16 6M6 16l-1.8 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span style="font-size:10.5px; font-weight:600; letter-spacing:0.01em;">Today</span>
+        </button>
+        <button onClick="{{ goLog }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:inherit; flex:1; color:{{ logColor }};">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 5.5h16M3 11h16M3 16.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span style="font-size:10.5px; font-weight:600; letter-spacing:0.01em;">Log</span>
+        </button>
+        <button onClick="{{ goProfile }}" style="background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:inherit; flex:1; color:{{ profileColor }};">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="11" y="2.5" width="12" height="12" rx="2" transform="rotate(45 11 2.5)" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span style="font-size:10.5px; font-weight:600; letter-spacing:0.01em;">Profile</span>
+        </button>
+      </div>
+
+      <!-- home indicator (app) -->
+      <div style="position:absolute; bottom:9px; left:50%; transform:translateX(-50%); width:134px; height:5px; border-radius:100px; background:{{ homeIndicator }}; z-index:50;"></div>
+
+      <!-- ════════════ CHECK-IN OVERLAY ════════════ -->
+      <sc-if value="{{ ciActive }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; z-index:80; overflow:hidden; background:#0e0d0c;">
+        <div style="position:absolute; inset:0; background-image:var(--hero); background-size:cover; background-position:center; filter:brightness(0.4) saturate(0.9); transform:scale(1.06);"></div>
+        <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(10,9,8,0.55), rgba(10,9,8,0.86));"></div>
+
+        <!-- question state -->
+        <sc-if value="{{ ciAsking }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; color:#fff;">
+          <div style="padding:60px 26px 0; display:flex; align-items:center; justify-content:space-between;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.2em;"><span style="opacity:1;">{{ ciNum }}</span><span style="opacity:0.5;"> — {{ ciTotal }}</span></div>
+            <button onClick="{{ close }}" style="background:rgba(255,255,255,0.14); border:none; cursor:pointer; width:34px; height:34px; border-radius:50%; color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center;">✕</button>
+          </div>
+          <div style="height:2px; background:rgba(255,255,255,0.18); margin:18px 26px 0; border-radius:2px; overflow:hidden;"><div style="{{ ciBarStyle }}"></div></div>
+
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 30px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.24em; color:var(--accent); margin-bottom:20px;">{{ q.domain }}</div>
+            <div style="font-size:30px; font-weight:600; line-height:1.18; letter-spacing:-0.015em; text-wrap:pretty;">{{ q.prompt }}</div>
+
+            <!-- scale input -->
+            <sc-if value="{{ ciIsScale }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:40px;">
+              <div style="display:flex; gap:9px;">
+                <sc-for list="{{ scaleOptions }}" as="o" hint-placeholder-count="5">
+                  <button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.n }}</button>
+                </sc-for>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:12.5px; color:rgba(255,255,255,0.6);"><span>{{ q.lo }}</span><span>{{ q.hi }}</span></div>
+            </div>
+            </sc-if>
+          </div>
+
+          <!-- input dock -->
+          <div style="padding:0 26px 40px;">
+            <!-- voice mode -->
+            <sc-if value="{{ ciVoice }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:18px;">
+              <sc-if value="{{ ciListening }}" hint-placeholder-val="{{ false }}">
+              <div style="height:30px; display:flex; align-items:center; gap:4px;">
+                <sc-for list="{{ waveBars }}" as="b" hint-placeholder-count="9">
+                  <div style="{{ b.style }}"></div>
+                </sc-for>
+              </div>
+              </sc-if>
+              <sc-if value="{{ ciTranscript }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:15px; color:rgba(255,255,255,0.92); text-align:center; line-height:1.45; max-width:300px; font-style:italic;">“{{ ciTranscript }}”</div>
+              </sc-if>
+              <div style="position:relative;">
+                <button onClick="{{ toggleListen }}" style="position:relative; z-index:2; width:78px; height:78px; border-radius:50%; border:none; cursor:pointer; background:{{ micBg }}; color:{{ micFg }}; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px -8px rgba(0,0,0,0.5);">
+                  <svg width="22" height="30" viewBox="0 0 22 30" fill="none"><rect x="6" y="1.5" width="10" height="17" rx="5" fill="currentColor"/><path d="M1.5 14a9.5 9.5 0 0 0 19 0M11 23.5V28.5M6 28.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+                <sc-if value="{{ ciListening }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute; inset:0; border-radius:50%; border:2px solid #fff; animation:ring 1.4s ease-out infinite;"></div>
+                </sc-if>
+              </div>
+              <div style="font-size:13.5px; color:rgba(255,255,255,0.62);">{{ micHint }}</div>
+              <button onClick="{{ modeText }}" style="background:none; border:none; cursor:pointer; color:rgba(255,255,255,0.55); font-size:13px; font-family:inherit; text-decoration:underline; text-underline-offset:3px;">Type instead</button>
+              <sc-if value="{{ ciAnswered }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ next }}" style="width:100%; height:52px; border-radius:14px; border:none; cursor:pointer; background:#fff; color:#111; font-size:15px; font-weight:600; font-family:inherit; margin-top:2px;">{{ nextLabel }}</button>
+              </sc-if>
+            </div>
+            </sc-if>
+
+            <!-- text mode -->
+            <sc-if value="{{ ciText }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <textarea value="{{ typed }}" onInput="{{ onType }}" placeholder="{{ q.ph }}" rows="2" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:14px 16px; color:#fff; font-size:16px; font-family:inherit; resize:none; outline:none; line-height:1.4;"></textarea>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <button onClick="{{ modeVoice }}" style="width:52px; height:52px; flex:none; border-radius:14px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); cursor:pointer; color:#fff; display:flex; align-items:center; justify-content:center;"><svg width="16" height="22" viewBox="0 0 22 30" fill="none"><rect x="6" y="1.5" width="10" height="17" rx="5" fill="currentColor"/><path d="M1.5 14a9.5 9.5 0 0 0 19 0M11 23.5V28.5M6 28.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <button onClick="{{ next }}" style="flex:1; height:52px; border-radius:14px; border:none; cursor:pointer; background:{{ typedBtnBg }}; color:{{ typedBtnFg }}; font-size:15px; font-weight:600; font-family:inherit;">{{ nextLabel }}</button>
+              </div>
+            </div>
+            </sc-if>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- completion state -->
+        <sc-if value="{{ ciFinished }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 36px; color:#fff; text-align:center;">
+          <div style="width:62px; height:62px; background:var(--accent); transform:rotate(45deg); animation:gem .7s cubic-bezier(.2,.9,.3,1.2) both; box-shadow:0 12px 40px -10px var(--accent);"></div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.26em; color:rgba(255,255,255,0.7); margin-top:42px;">SESSION LOGGED</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:64px; font-weight:500; margin-top:10px; line-height:1;">78<span style="font-size:20px; color:var(--accent); font-weight:600; margin-left:8px;">▲ 3</span></div>
+          <div style="font-size:17px; line-height:1.5; margin-top:20px; opacity:0.92; max-width:300px; text-wrap:pretty;">Energy and agency are trending up. Your morning is your sharpest asset — protect it.</div>
+          <div style="display:flex; flex-direction:column; gap:11px; width:100%; margin-top:42px;">
+            <button onClick="{{ finishToProfile }}" style="height:52px; border-radius:14px; border:none; cursor:pointer; background:#fff; color:#111; font-size:15px; font-weight:600; font-family:inherit;">See today's read</button>
+            <button onClick="{{ close }}" style="height:52px; border-radius:14px; border:1px solid rgba(255,255,255,0.25); cursor:pointer; background:none; color:#fff; font-size:15px; font-weight:600; font-family:inherit;">Done</button>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- home indicator (overlay) -->
+        <div style="position:absolute; bottom:9px; left:50%; transform:translateX(-50%); width:134px; height:5px; border-radius:100px; background:rgba(255,255,255,0.55); z-index:90;"></div>
+      </div>
+      </sc-if>
+
+      <!-- ════════════ LOG DETAIL OVERLAY ════════════ -->
+      <sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; z-index:75; overflow-y:auto; background:var(--bg); animation:fadeUp .35s ease;">
+        <div style="position:relative; height:300px;">
+          <div style="{{ detail.heroStyle }}"></div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(8,6,4,0.4), rgba(8,6,4,0.1) 40%, var(--bg));"></div>
+          <button onClick="{{ closeDetail }}" style="position:absolute; top:60px; left:22px; background:rgba(255,255,255,0.16); backdrop-filter:blur(10px); border:none; cursor:pointer; width:36px; height:36px; border-radius:50%; color:#fff; font-size:16px; display:flex; align-items:center; justify-content:center;">←</button>
+          <div style="position:absolute; left:26px; right:26px; bottom:24px; color:#fff;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.2em; opacity:0.85;">{{ detail.date }} · {{ detail.idx }}</div>
+            <div style="font-size:25px; font-weight:600; margin-top:10px; line-height:1.22; text-wrap:pretty;">{{ detail.quote }}</div>
+          </div>
+        </div>
+        <div style="padding:18px 24px 60px; display:flex; flex-direction:column; gap:16px;">
+          <sc-for list="{{ detail.transcript }}" as="x" hint-placeholder-count="3">
+            <div style="border-left:2px solid var(--line); padding:2px 0 2px 16px;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; color:var(--accent); text-transform:uppercase;">{{ x.q }}</div>
+              <div style="font-size:15.5px; color:var(--ink); margin-top:7px; line-height:1.5; text-wrap:pretty;">{{ x.a }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+
+  <!-- ───────────────── STYLE SWITCHER ───────────────── -->
+  <div style="margin-top:34px; display:flex; flex-direction:column; align-items:center; gap:13px;">
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.28em; color:#9A958B; text-transform:uppercase;">Visual direction</div>
+    <div style="display:flex; gap:8px; background:#DCD8D1; padding:5px; border-radius:14px;">
+      <button onClick="{{ pickEarth }}" style="{{ swEarth }}">Earth</button>
+      <button onClick="{{ pickAlpine }}" style="{{ swAlpine }}">Alpine</button>
+      <button onClick="{{ pickMist }}" style="{{ swMist }}">Mist</button>
+    </div>
+    <div style="font-size:12.5px; color:#A39D92; max-width:340px; text-align:center; line-height:1.5;">{{ themeBlurb }}</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:520,&quot;height&quot;:1080},&quot;typeface&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Grotesk&quot;,&quot;Humanist&quot;,&quot;Literary&quot;,&quot;Editorial&quot;,&quot;Scholarly&quot;],&quot;default&quot;:&quot;Literary&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { theme:'earth', tab:'today', ci:null, done:false, detail:null };
+
+  // ── PHOTO / THEME CONFIG ───────────────────────────────────────────
+  // To rotate imagery: add more stills.com paths to `gallery` (Today hero)
+  // or `backdrops` (Log/Profile full-page bg). They auto-rotate by date.
+  themes = {
+    earth:  { bg:'#F4EFE8', surface:'#FBF8F3', ink:'#211C16', ink2:'#6B6258', line:'rgba(33,28,22,0.10)',
+              accent:'oklch(0.56 0.06 45)', accentBright:'oklch(0.75 0.085 60)',
+              gallery:['assets/earth.png'], backdrops:['assets/bg-earth.jpg'], alt:'assets/alpine.png',
+              glass:'rgba(58,38,26,0.34)', edge:'rgba(255,246,236,0.22)', on:'rgba(255,250,244,0.97)', on2:'rgba(255,247,238,0.66)',
+              scrim:'linear-gradient(to bottom, rgba(22,13,7,0.46) 0%, rgba(22,13,7,0.26) 40%, rgba(22,13,7,0.54) 100%)',
+              blurb:'Warm & earthy — sandstone, dusk light, an intellectual stillness. The most meditative of the three.' },
+    alpine: { bg:'#EAEEF1', surface:'#F7FAFB', ink:'#151A1D', ink2:'#586068', line:'rgba(21,26,29,0.10)',
+              accent:'oklch(0.57 0.06 235)', accentBright:'oklch(0.77 0.085 232)',
+              gallery:['assets/alpine.png'], backdrops:['assets/bg-alpine.jpg'], alt:'assets/mist.png',
+              glass:'rgba(26,44,64,0.36)', edge:'rgba(238,247,255,0.26)', on:'rgba(248,251,255,0.98)', on2:'rgba(236,244,252,0.68)',
+              scrim:'linear-gradient(to bottom, rgba(14,22,34,0.52) 0%, rgba(14,22,34,0.34) 42%, rgba(14,22,34,0.6) 100%)',
+              blurb:'Cool & clean — alpine air, glacial blue, a clinical clarity. Reads sharp, modern, instrument-like.' },
+    mist:   { bg:'#F0EFED', surface:'#FAF9F8', ink:'#201F1C', ink2:'#67655E', line:'rgba(32,31,28,0.10)',
+              accent:'oklch(0.57 0.05 165)', accentBright:'oklch(0.76 0.07 168)',
+              gallery:['assets/mist.png'], backdrops:['assets/bg-mist.jpg'], alt:'assets/earth.png',
+              glass:'rgba(32,38,46,0.38)', edge:'rgba(244,247,250,0.22)', on:'rgba(250,250,250,0.97)', on2:'rgba(245,246,248,0.66)',
+              scrim:'linear-gradient(to bottom, rgba(12,14,18,0.42) 0%, rgba(12,14,18,0.24) 42%, rgba(12,14,18,0.54) 100%)',
+              blurb:'Soft & meditative — muted, airy, weightless. Quiet enough to disappear behind the writing.' },
+  };
+
+  questions = [
+    { domain:'ENERGY',                  type:'scale', prompt:'Where is your energy, right now?', lo:'Depleted', hi:'Charged' },
+    { domain:'STRESS REGULATION',       type:'open',  prompt:'What is occupying the most space in your mind today?', ph:'Speak freely, or write a sentence…', sample:'A deadline I keep circling but haven\u2019t actually started.' },
+    { domain:'AGENCY',                  type:'open',  prompt:'Name one thing today that is entirely within your control.', ph:'One thing…', sample:'How I spend the first hour after I wake up.' },
+    { domain:'CREATIVITY',              type:'open',  prompt:'What idea have you met recently that you can\u2019t stop turning over?', ph:'An idea, a question, a line…', sample:'That attention, not time, is the real scarce resource.' },
+    { domain:'EMOTIONAL INTELLIGENCE',  type:'scale', prompt:'How clearly can you name what you are feeling?', lo:'Murky', hi:'Precise' },
+    { domain:'INTENTION',               type:'open',  prompt:'If today goes exactly right, what is true by tonight?', ph:'By tonight…', sample:'I shipped the hard thing before noon and felt light after.' },
+  ];
+
+  domainsRaw = [
+    { name:'Energy',                 val:74, delta:3,  spark:[60,64,59,66,69,72,74] },
+    { name:'Stress Regulation',      val:68, delta:-2, spark:[73,71,70,67,68,69,68] },
+    { name:'Creativity',             val:81, delta:5,  spark:[69,72,74,73,77,79,81] },
+    { name:'Agency',                 val:77, delta:1,  spark:[74,75,76,75,77,76,77] },
+    { name:'Emotional Intelligence', val:72, delta:2,  spark:[67,68,70,71,70,72,72] },
+  ];
+
+  manage = [
+    { tag:'Protect', title:'Guard your peak window, 9–11am', body:'Your sharpest two hours, three weeks running. Block them — no meetings, no inputs, one hard thing.' },
+    { tag:'Recover', title:'You\u2019re carrying recovery debt', body:'Two high-strain days back to back. Schedule a low-input afternoon before stress regulation slips further.' },
+  ];
+
+  sessionsRaw = [
+    { date:'JUN 20 · TODAY',  idx:78, delta:3,  photo:'assets/earth.png',  tags:['Energy','Agency'],        quote:'Protecting the morning block changed everything.' },
+    { date:'JUN 19 · THU',    idx:75, delta:2,  photo:'assets/alpine.png', tags:['Creativity'],             quote:'The essay on attention is still with me.' },
+    { date:'JUN 18 · WED',    idx:73, delta:-1, photo:'assets/mist.png',   tags:['Stress','EQ'],            quote:'Named the anxiety out loud. It got smaller.' },
+    { date:'JUN 17 · TUE',    idx:74, delta:4,  photo:'assets/earth.png',  tags:['Agency','Intention'],     quote:'Said no to one thing. Bought back an hour.' },
+    { date:'JUN 16 · MON',    idx:70, delta:-2, photo:'assets/alpine.png', tags:['Energy'],                 quote:'Started flat. The walk reset me.' },
+    { date:'JUN 15 · SUN',    idx:72, delta:1,  photo:'assets/mist.png',   tags:['Creativity','EQ'],        quote:'Let myself be bored. The idea showed up.' },
+  ];
+
+  trend = [64,66,65,67,69,68,70,69,71,70,72,71,70,73,72,74,73,75,74,73,76,75,77,76,78,77,79,78,80,78];
+
+  fonts = {
+    Grotesk:   { main:"'Schibsted Grotesk',system-ui,sans-serif", mono:"'IBM Plex Mono',monospace", note:'Clean modern grotesque — neutral, precise, the baseline.' },
+    Humanist:  { main:"'Hanken Grotesk',system-ui,sans-serif",    mono:"'IBM Plex Mono',monospace", note:'Warm humanist sans — softer and more human than a pure grotesque.' },
+    Literary:  { main:"'Newsreader',Georgia,serif",                mono:"'IBM Plex Mono',monospace", note:'Newsreader — an essayistic serif. Reads like a thoughtful publication; invites reflection.' },
+    Editorial: { main:"'Spectral',Georgia,serif",                 mono:"'IBM Plex Mono',monospace", note:'Spectral — a refined contemporary serif. Editorial, considered, a little cinematic.' },
+    Scholarly: { main:"'EB Garamond',Georgia,serif",              mono:"'IBM Plex Mono',monospace", note:'EB Garamond — classical old-style. Bookish, timeless, the feel of philosophy on the page.' },
+  };
+
+  componentDidMount(){ this._apply(); }
+  componentDidUpdate(){ this._apply(); }
+  _rot(arr){ if(!arr||!arr.length) return ''; const d=new Date(); const seed=d.getFullYear()*372+d.getMonth()*31+d.getDate(); return arr[seed%arr.length]; }
+  _apply(){
+    const t = this.themes[this.state.theme]; if(!this.rootEl) return;
+    const s = this.rootEl.style;
+    s.setProperty('--bg',t.bg); s.setProperty('--surface',t.surface); s.setProperty('--ink',t.ink);
+    s.setProperty('--ink2',t.ink2); s.setProperty('--line',t.line);
+    s.setProperty('--accent',t.accent); s.setProperty('--accent-bright',t.accentBright);
+    s.setProperty('--glass',t.glass); s.setProperty('--edge',t.edge);
+    s.setProperty('--on',t.on); s.setProperty('--on2',t.on2); s.setProperty('--scrim',t.scrim);
+    const tf = (this.props && this.props.typeface) || 'Literary';
+    const f = this.fonts[tf] || this.fonts.Literary;
+    s.setProperty('--font-main', f.main); s.setProperty('--font-mono', f.mono);
+    s.setProperty('--hero', `url("${this._rot(t.gallery)}")`);
+    s.setProperty('--hero-alt', `url("${t.alt}")`);
+    s.setProperty('--backdrop', `url("${this._rot(t.backdrops)}")`);
+  }
+
+  go(tab){ this.setState({ tab, ci:null, detail:null }); }
+  setTheme(theme){ this.setState({ theme }); }
+
+  begin(){ this.setState({ ci:{ step:0, mode:'voice', listening:false, finished:false, answers:{} } }); }
+  close(){ this.setState({ ci:null }); }
+  finishToProfile(){ this.setState({ ci:null, done:true, tab:'profile' }); }
+
+  toggleListen(){
+    const ci = this.state.ci; if(!ci) return;
+    if(ci.listening) return;
+    this.setState({ ci:{ ...ci, listening:true } });
+    clearTimeout(this._lt);
+    this._lt = setTimeout(()=>{
+      const cur = this.state.ci; if(!cur) return;
+      const a = { ...cur.answers, [cur.step]:(this.questions[cur.step].sample||'Logged.') };
+      this.setState({ ci:{ ...cur, listening:false, answers:a } });
+    }, 1700);
+  }
+  onType(e){ const ci=this.state.ci; if(!ci) return; const a={...ci.answers,[ci.step]:e.target.value}; this.setState({ ci:{...ci,answers:a} }); }
+  pickScale(v){ const ci=this.state.ci; if(!ci) return; const a={...ci.answers,[ci.step]:v}; this.setState({ ci:{...ci,answers:a} }); }
+  setMode(mode){ const ci=this.state.ci; if(!ci) return; this.setState({ ci:{...ci, mode, listening:false} }); }
+  next(){
+    const ci=this.state.ci; if(!ci) return;
+    if(ci.step >= this.questions.length-1){ this.setState({ ci:{...ci, finished:true} }); }
+    else { this.setState({ ci:{...ci, step:ci.step+1, listening:false} }); }
+  }
+
+  openDetail(s){
+    const tr = [
+      { q:'Energy', a:'Charged, honestly. Slept well and the light this morning helped.' },
+      { q:'Stress regulation', a:s.quote },
+      { q:'Intention', a:'Get the hard thing done before lunch, then let the day breathe.' },
+    ];
+    this.setState({ detail:{ ...s, transcript:tr } });
+  }
+  closeDetail(){ this.setState({ detail:null }); }
+
+  _spark(arr,w,h){ const mn=Math.min(...arr)-3, mx=Math.max(...arr)+3, r=(mx-mn)||1;
+    return arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/r*h).toFixed(1)}`).join(' '); }
+
+  renderVals(){
+    const t = this.themes[this.state.theme];
+    const ci = this.state.ci;
+    const tab = this.state.tab;
+    const accent = t.accent;
+    const onGlass = (tab==='log' || tab==='profile'); // dark backdrop screens
+    const tabColor = k => onGlass
+      ? (tab===k ? 'var(--on)' : 'var(--on2)')
+      : (tab===k ? 'var(--accent)' : 'var(--ink2)');
+    const tabBarStyle = onGlass
+      ? "position:absolute; bottom:0; left:0; right:0; z-index:40; background:var(--glass); -webkit-backdrop-filter:blur(24px) saturate(140%); backdrop-filter:blur(24px) saturate(140%); border-top:1px solid var(--edge); padding:11px 28px 26px; display:flex; justify-content:space-between;"
+      : "position:absolute; bottom:0; left:0; right:0; z-index:40; background:color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter:blur(20px) saturate(150%); backdrop-filter:blur(20px) saturate(150%); border-top:1px solid var(--line); padding:11px 28px 26px; display:flex; justify-content:space-between;";
+
+    // domains
+    const domains = this.domainsRaw.map((d,i)=>({
+      name:d.name, val:d.val,
+      delta:(d.delta>=0?'▲ ':'▼ ')+Math.abs(d.delta),
+      dColor: d.delta>=0 ? 'var(--accent)' : 'var(--ink2)',
+      dColorGlass: d.delta>=0 ? 'var(--accent-bright)' : 'var(--on2)',
+      barStyle:`width:${d.val}%; height:100%; background:var(--accent); opacity:.75; border-radius:3px;`,
+      barStyleGlass:`width:${d.val}%; height:100%; background:var(--accent-bright); opacity:.9; border-radius:3px;`,
+      border: i===this.domainsRaw.length-1 ? 'transparent' : 'var(--line)',
+      borderGlass: i===this.domainsRaw.length-1 ? 'transparent' : 'var(--edge)',
+      spark:this._spark(d.spark,62,26),
+    }));
+
+    // sessions
+    const sessions = this.sessionsRaw.map(s=>({
+      ...s,
+      delta:(s.delta>=0?'▲':'▼')+Math.abs(s.delta),
+      dColor: s.delta>=0 ? 'var(--accent)' : 'var(--ink2)',
+      dColorGlass: s.delta>=0 ? 'var(--accent-bright)' : 'var(--on2)',
+      tags:s.tags,
+      thumbStyle:`width:104px; flex:none; align-self:stretch; background-image:url("${s.photo}"); background-size:cover; background-position:center;`,
+      open:()=>this.openDetail(s),
+    }));
+
+    // trend chart (viewBox 320x92)
+    const trendLine = this._spark(this.trend,320,80).split(' ').map(p=>{const[x,y]=p.split(',');return `${x},${(+y+6).toFixed(1)}`;}).join(' ');
+    const trendArea = `0,92 ${trendLine} 320,92`;
+
+    // theme switcher styles
+    const sw = active => `padding:9px 20px; border:none; cursor:pointer; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; transition:all .2s; background:${active?'#fff':'transparent'}; color:${active?'#2A251E':'#8A857C'}; box-shadow:${active?'0 1px 3px rgba(0,0,0,0.12)':'none'}; font-weight:500;`;
+
+    const out = {
+      rootRef: el => { this.rootEl = el; this._apply(); },
+      statusColor: (ci || tab==='today' || onGlass) ? '#fff' : 'var(--ink)',
+      tabBarStyle,
+      homeIndicator: onGlass ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.28)',
+      photo: t.photo, photoAlt: t.alt,
+      isToday: tab==='today', isLog: tab==='log', isProfile: tab==='profile',
+      notDone: !this.state.done, isDone: this.state.done,
+      todayColor: tabColor('today'), logColor: tabColor('log'), profileColor: tabColor('profile'),
+      goToday:()=>this.go('today'), goLog:()=>this.go('log'), goProfile:()=>this.go('profile'),
+      begin:()=>this.begin(), close:()=>this.close(), next:()=>this.next(),
+      domains, sessions, manage:this.manage,
+      trendLine, trendArea,
+      // theme switcher
+      pickEarth:()=>this.setTheme('earth'), pickAlpine:()=>this.setTheme('alpine'), pickMist:()=>this.setTheme('mist'),
+      swEarth: sw(this.state.theme==='earth'), swAlpine: sw(this.state.theme==='alpine'), swMist: sw(this.state.theme==='mist'),
+      themeBlurb: t.blurb,
+      // detail
+      detailOpen: !!this.state.detail,
+      detail: this.state.detail ? { ...this.state.detail, heroStyle:`position:absolute; inset:0; background-image:url("${this.state.detail.photo}"); background-size:cover; background-position:center;` } : { transcript:[], heroStyle:'' },
+      closeDetail:()=>this.closeDetail(),
+    };
+
+    // check-in
+    if(ci){
+      const q = this.questions[ci.step];
+      const ans = ci.answers[ci.step];
+      const total = this.questions.length;
+      const answered = q.type==='scale' ? (ans!=null) : (ci.mode==='voice' ? (typeof ans==='string' && ans.length>0 && !ci.listening) : (typeof ans==='string' && ans.trim().length>0));
+      const last = ci.step >= total-1;
+      Object.assign(out, {
+        ciActive:true, ciAsking:!ci.finished, ciFinished:ci.finished,
+        q, ciNum:String(ci.step+1).padStart(2,'0'), ciTotal:String(total).padStart(2,'0'),
+        ciBarStyle:`width:${Math.round((ci.step+1)/total*100)}%; height:100%; background:#fff; border-radius:2px; transition:width .4s;`,
+        ciIsScale: q.type==='scale', ciIsOpen: q.type==='open',
+        ciVoice: ci.mode==='voice', ciText: ci.mode==='text',
+        ciListening: ci.listening,
+        ciTranscript: (ci.mode==='voice' && typeof ans==='string') ? ans : '',
+        ciAnswered: answered,
+        nextLabel: last ? 'Finish session' : 'Next',
+        micBg: ci.listening ? '#fff' : 'var(--accent)',
+        micFg: ci.listening ? 'var(--accent)' : '#fff',
+        micHint: ci.listening ? 'Listening…' : (typeof ans==='string'&&ans ? 'Tap to redo' : 'Tap to speak'),
+        modeText:()=>this.setMode('text'), modeVoice:()=>this.setMode('voice'),
+        toggleListen:()=>this.toggleListen(),
+        typed: ci.mode==='text' ? (typeof ans==='string'?ans:'') : '',
+        onType:(e)=>this.onType(e),
+        typedBtnBg: answered ? '#fff' : 'rgba(255,255,255,0.18)',
+        typedBtnFg: answered ? '#111' : 'rgba(255,255,255,0.5)',
+        finishToProfile:()=>this.finishToProfile(),
+        scaleOptions:[1,2,3,4,5].map(n=>({ n, pick:()=>this.pickScale(n),
+          style:`flex:1; height:54px; border-radius:13px; border:1px solid ${ans===n?'#fff':'rgba(255,255,255,0.25)'}; cursor:pointer; background:${ans===n?'#fff':'rgba(255,255,255,0.06)'}; color:${ans===n?'#111':'#fff'}; font-family:'IBM Plex Mono',monospace; font-size:18px; font-weight:500; transition:all .15s;` })),
+        waveBars:[0,1,2,3,4,5,6,7,8].map(i=>({ style:`width:3px; height:30px; border-radius:2px; background:#fff; transform-origin:center; animation:wv ${0.7+(i%3)*0.18}s ease-in-out ${i*0.06}s infinite;` })),
+      });
+    } else {
+      out.ciActive=false;
+    }
+    return out;
+  }
+}
+</script>
+</body>
+</html>
